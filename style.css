@@ -1,0 +1,682 @@
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --heading: #4a3b66;
+  --accent: #7a5cb0;
+  --soft: #3a3347;
+  --about-text: #000000;
+  --divider: rgba(0, 0, 0, 0.31);
+  --photo: #e8e0f2;
+  --card: #76698c;
+  --screenshot: #b8aed0;
+  --view-bg: #b5afbe;
+  --view-text: #000000;
+  --copy-bg: rgba(118, 105, 140, 0.58);
+  --send-bg: rgba(118, 105, 140, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg: #1e1a2b;
+  --text: #e6e0f0;
+  --heading: #e6e0f0;
+  --accent: #c4b0e8;
+  --soft: #cfc8e0;
+  --about-text: #cfc8e0;
+  --divider: rgba(230, 224, 240, 0.15);
+  --photo: #2a2540;
+  --card: #3b3354;
+  --screenshot: #4a4068;
+  --view-bg: #c4b0e8;
+  --view-text: #2a2540;
+  --copy-bg: rgba(196, 176, 232, 0.35);
+  --send-bg: rgba(196, 176, 232, 0.12);
+}
+
+/* basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* every section leaves space for the sticky navbar */
+section {
+  scroll-margin-top: 87px;
+}
+
+/* navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 87px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--divider);
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 20px;
+  color: var(--text);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links a.active {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* round theme button (black circle in the design) */
+.theme-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--text);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+/* hamburger + brand are hidden on big screens */
+.menu-btn,
+.brand {
+  display: none;
+}
+
+/* shared styles */
+.title {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.view-btn {
+  display: inline-block;
+  width: 185px;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 16px;
+  background-color: var(--view-bg);
+  color: var(--view-text);
+}
+
+.view-btn:hover {
+  opacity: 0.85;
+}
+
+.socials {
+  display: flex;
+  gap: 26px;
+}
+
+.social {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #7a5cb0;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social:hover {
+  opacity: 0.8;
+}
+
+/* home */
+.home {
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 60px 70px;
+  display: grid;
+  grid-template-columns: 1fr 300px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hi {
+  font-size: 21px;
+  color: var(--accent);
+}
+
+.name {
+  font-size: 62px;
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.2;
+}
+
+.accent-line {
+  width: 90px;
+  height: 5px;
+  background-color: var(--accent);
+  margin: 6px 0 20px;
+}
+
+.photo {
+  height: 460px;
+  border-radius: 24px;
+  background-color: var(--photo);
+  color: var(--accent);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.headline {
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 16px;
+}
+
+.intro {
+  font-size: 18px;
+  color: var(--soft);
+}
+
+/* about */
+.about {
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 50px 60px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+}
+
+.about-text {
+  font-size: 19px;
+  color: var(--about-text);
+  margin-top: 14px;
+}
+
+.highlight {
+  color: var(--heading);
+}
+
+.degree {
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.school {
+  font-size: 20px;
+}
+
+.years {
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.skills-title {
+  margin-top: 30px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.skill {
+  width: 70px;
+  height: 70px;
+  border-radius: 14px;
+  background-color: #7a5cb0;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* projects */
+.projects {
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 50px 60px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 30px auto 0;
+}
+
+.card {
+  background-color: var(--card);
+  border-radius: 40px;
+  padding: 24px 28px 36px;
+  text-align: center;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.number {
+  font-size: 42px;
+  line-height: 1.4;
+}
+
+.card-title {
+  font-size: 28px;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.screenshot {
+  height: 440px;
+  border-radius: 28px;
+  background-color: var(--screenshot);
+  margin-bottom: 28px;
+}
+
+/* certificates */
+.certificates {
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 50px 60px;
+}
+
+.cert-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.cert-card {
+  background-color: var(--card);
+  border-radius: 32px;
+  min-height: 193px;
+  padding: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+/* contact */
+.contact {
+  position: relative;
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 80px 24px 60px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-title {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.3;
+}
+
+.contact-text {
+  max-width: 560px;
+  font-size: 18px;
+  margin-top: 16px;
+}
+
+.email {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading);
+  margin-top: 40px;
+  word-break: break-all;
+}
+
+.contact-buttons {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 30px;
+}
+
+.contact-btn {
+  width: 185px;
+  padding: 14px 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  color: var(--text);
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.contact-btn.copy {
+  background-color: var(--copy-bg);
+}
+
+.contact-btn.send {
+  background-color: var(--send-bg);
+}
+
+.contact-btn:hover {
+  opacity: 0.8;
+}
+
+/* triangle made with CSS borders */
+.back-to-top {
+  position: absolute;
+  right: 80px;
+  bottom: 40px;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 30px solid var(--accent);
+}
+
+/* footer*/
+.footer {
+  border-top: 1px solid var(--divider);
+  padding: 18px 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* TABLET  (900px and smaller) */
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 18px;
+  }
+
+  .nav-links a {
+    font-size: 16px;
+  }
+
+  .home {
+    grid-template-columns: 1fr 1fr;
+    padding: 40px 30px;
+  }
+
+  .home-left {
+    grid-column: 1 / 3;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 30px;
+  }
+
+  .projects,
+  .certificates {
+    padding: 40px 30px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .cert-cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* PHONE  (600px and smaller) */
+@media (max-width: 600px) {
+  section {
+    scroll-margin-top: 64px;
+  }
+
+  .navbar {
+    height: 64px;
+  }
+
+  .brand {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  .theme-btn {
+    margin-left: 0;
+  }
+
+  /* hamburger lines */
+  .menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-btn span {
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--heading);
+  }
+
+  /* links turn into a dropdown menu */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    transform: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 14px 24px;
+    font-size: 17px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  /* home becomes one column */
+  .home {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 16px;
+  }
+
+  .home-left {
+    grid-column: auto;
+  }
+
+  .hi {
+    font-size: 18px;
+  }
+
+  .name {
+    font-size: 46px;
+  }
+
+  .socials {
+    gap: 16px;
+  }
+
+  .photo {
+    height: 360px;
+  }
+
+  .headline {
+    font-size: 22px;
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .about,
+  .projects,
+  .certificates {
+    padding: 32px 24px;
+  }
+
+  .about-text {
+    font-size: 16px;
+  }
+
+  .degree {
+    font-size: 17px;
+  }
+
+  .school {
+    font-size: 16px;
+  }
+
+  .years {
+    font-size: 14px;
+  }
+
+  .skills {
+    gap: 12px;
+  }
+
+  .skill {
+    width: 66px;
+    height: 66px;
+    font-size: 13px;
+  }
+
+  .cards,
+  .cert-cards {
+    max-width: none;
+    gap: 20px;
+  }
+
+  .card {
+    border-radius: 32px;
+    padding: 22px;
+  }
+
+  .number {
+    font-size: 34px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+
+  .screenshot {
+    height: 360px;
+    border-radius: 24px;
+    margin-bottom: 16px;
+  }
+
+  .view-btn {
+    width: 171px;
+    font-size: 17px;
+  }
+
+  .cert-card {
+    border-radius: 28px;
+    min-height: 192px;
+  }
+
+  .contact {
+    padding: 40px 24px;
+  }
+
+  .contact-title {
+    font-size: 34px;
+  }
+
+  .contact-text {
+    font-size: 16px;
+  }
+
+  .email {
+    font-size: 15px;
+    margin-top: 16px;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .contact-btn {
+    width: 100%;
+    font-size: 17px;
+  }
+
+  .back-to-top {
+    display: none;
+  }
+
+  .footer {
+    font-size: 13px;
+  }
+}
