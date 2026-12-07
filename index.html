@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kimberlee - Portfolio</title>
+
+  <!-- Poppins font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- navbar -->
+  <header class="navbar">
+    <!-- hamburger button (only shows on phones) -->
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- navigation links -->
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- dark / light mode button -->
+    <button class="theme-btn" id="themeBtn" aria-label="Change theme"></button>
+  </header>
+
+  <!-- HOME -->
+  <section class="home" id="home">
+    <div class="home-left">
+      <p class="hi">Hi, I am</p>
+      <h1 class="name">Kimberlee</h1>
+      <div class="accent-line"></div>
+
+      <div class="socials">
+        <a href="#" class="social">GH</a>
+        <a href="#" class="social">in</a>
+        <a href="#" class="social">f</a>
+      </div>
+    </div>
+
+    <div class="photo"><img src="me.png" alt="Kimberlee"></div>
+
+    <div class="home-right">
+      <h2 class="headline">BSIT student based in Butuan City, Philippines</h2>
+      <p class="intro">
+        I am an IT student at Caraga State University who enjoys designing and developing
+        websites. I am passionate about learning new technologies, improving my skills,
+        and growing as a web developer.
+      </p>
+    </div>
+  </section>
+
+  <!-- about  -->
+  <section class="about" id="about">
+    <div class="about-left">
+      <h2 class="title">About Me</h2>
+      <p class="about-text">
+        I'm <span class="highlight">Kimberlee Kate Salazar</span>, a third-year Information
+        Technology student with a passion for web design and development. I enjoy creating
+        visually appealing website layouts, designing clean and organized interfaces, and
+        turning ideas into user-friendly digital experiences.
+      </p>
+      <p class="about-text">
+        I focus on creativity, layout design, visual consistency, and responsive websites.
+        I am always willing to learn new tools, explore new ideas, and continuously improve
+        my skills as an aspiring web developer.
+      </p>
+    </div>
+
+    <div class="about-right">
+      <h2 class="title">Education</h2>
+      <p class="degree">BS Information Technology</p>
+      <p class="school">Caraga State University</p>
+      <p class="years">2023 - present</p>
+
+      <h2 class="title skills-title">Skills</h2>
+      <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JS</div>
+        <div class="skill">Figma</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- projects -->
+  <section class="projects" id="projects">
+    <h2 class="title">Projects</h2>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <span class="number">01</span>
+          <span class="card-title">Marketing web</span>
+        </div>
+        <div class="screenshot"></div>
+        <a href="#" class="view-btn">View</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="number">02</span>
+          <span class="card-title">Blog web</span>
+        </div>
+        <div class="screenshot"></div>
+        <a href="#" class="view-btn">View</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="number">03</span>
+          <span class="card-title">Fashion web</span>
+        </div>
+        <div class="screenshot"></div>
+        <a href="#" class="view-btn">View</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- certif -->
+  <section class="certificates" id="certificates">
+    <h2 class="title">Certificates</h2>
+
+    <div class="cert-cards">
+      <div class="cert-card">
+        <a href="#" class="view-btn">View</a>
+      </div>
+      <div class="cert-card">
+        <a href="#" class="view-btn">View</a>
+      </div>
+      <div class="cert-card">
+        <a href="#" class="view-btn">View</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact-->
+  <section class="contact" id="contact">
+    <h2 class="contact-title">Let’s Get In Touch!</h2>
+    <p class="contact-text">
+      I am open to opportunities where I can gain experience, develop my skills, and grow
+      professionally. Feel free to contact me through email or connect with me on social
+      media. I'd be happy to connect and collaborate!
+    </p>
+
+    <p class="email" id="email">salazarkimberleekate@gmail.com</p>
+
+    <div class="contact-buttons">
+      <button class="contact-btn copy" id="copyBtn">Copy email</button>
+      <a class="contact-btn send" href="mailto:salazarkimberleekate@gmail.com">Send me an email</a>
+    </div>
+
+    <div class="socials">
+      <a href="#" class="social">GH</a>
+      <a href="#" class="social">in</a>
+      <a href="#" class="social">f</a>
+    </div>
+
+    <!-- back to top  -->
+    <a href="#home" class="back-to-top" aria-label="Back to top"></a>
+  </section>
+
+  <!-- footer-->
+  <footer class="footer">
+    <p>© 2026 Kimberlee Kate Salazar</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
