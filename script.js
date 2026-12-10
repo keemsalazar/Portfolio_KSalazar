@@ -2,6 +2,7 @@
 var menuBtn = document.getElementById("menuBtn");
 var navLinks = document.getElementById("navLinks");
 var themeBtn = document.getElementById("themeBtn");
+var themeIcon = document.getElementById("themeIcon");
 var copyBtn = document.getElementById("copyBtn");
 var email = document.getElementById("email");
 
@@ -12,9 +13,29 @@ menuBtn.addEventListener("click", function () {
 
 // close the menu after clicking a link
 var links = document.querySelectorAll(".nav-links a");
+var pendingSection = "";
+var activeLinkTimer;
+
+function setActiveLink(sectionId) {
+  for (var i = 0; i < links.length; i++) {
+    links[i].classList.remove("active");
+    if (links[i].getAttribute("href") === "#" + sectionId) {
+      links[i].classList.add("active");
+    }
+  }
+}
+
 for (var i = 0; i < links.length; i++) {
   links[i].addEventListener("click", function () {
+    pendingSection = this.getAttribute("href").slice(1);
+    setActiveLink(pendingSection);
     navLinks.classList.remove("open");
+
+    clearTimeout(activeLinkTimer);
+    activeLinkTimer = setTimeout(function () {
+      pendingSection = "";
+      updateActiveLink();
+    }, 1200);
   });
 }
 
@@ -23,6 +44,19 @@ var savedTheme = localStorage.getItem("theme");
 if (savedTheme === "dark") {
   document.documentElement.setAttribute("data-theme", "dark");
 }
+
+function updateThemeIcon() {
+  var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  themeIcon.innerHTML = isDark
+    ? '<svg viewBox="0 0 24 24" role="img" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>'
+    : '<svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6a8.5 8.5 0 1 0 11.6 11.6Z"/></svg>';
+  themeBtn.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+updateThemeIcon();
 
 themeBtn.addEventListener("click", function () {
   var current = document.documentElement.getAttribute("data-theme");
@@ -34,6 +68,8 @@ themeBtn.addEventListener("click", function () {
     document.documentElement.setAttribute("data-theme", "dark");
     localStorage.setItem("theme", "dark");
   }
+
+  updateThemeIcon();
 });
 
 //3. Copy email button
@@ -47,10 +83,10 @@ copyBtn.addEventListener("click", function () {
   }, 2000);
 });
 
-// 4. Highlight the nav link of the section you are viewing 
+// 4. Highlight the current section
 var sections = document.querySelectorAll("section");
 
-window.addEventListener("scroll", function () {
+function updateActiveLink() {
   var current = "home";
 
   for (var i = 0; i < sections.length; i++) {
@@ -60,10 +96,26 @@ window.addEventListener("scroll", function () {
     }
   }
 
-  for (var j = 0; j < links.length; j++) {
-    links[j].classList.remove("active");
-    if (links[j].getAttribute("href") === "#" + current) {
-      links[j].classList.add("active");
-    }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    current = "contact";
+  }
+
+  setActiveLink(current);
+}
+
+window.addEventListener("scroll", function () {
+  if (pendingSection) {
+    clearTimeout(activeLinkTimer);
+    activeLinkTimer = setTimeout(function () {
+      pendingSection = "";
+      updateActiveLink();
+    }, 200);
+  } else {
+    updateActiveLink();
   }
 });
+window.addEventListener("hashchange", function () {
+  setActiveLink(window.location.hash.slice(1));
+});
+window.addEventListener("load", updateActiveLink);
+updateActiveLink();
