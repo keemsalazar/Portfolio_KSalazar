@@ -636,10 +636,11 @@ section {
 .modal-image {
   width: 100%;
   height: auto;
+  max-height: 60vh;
+  object-fit: contain;
   display: block;
-  max-height: 220px;
-  object-fit: cover;
   border-radius: 12px;
+  background: transparent;
   margin-bottom: 1rem;
 }
 
