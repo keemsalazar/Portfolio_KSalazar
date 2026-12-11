@@ -10,10 +10,11 @@ var modalClose = document.getElementById("modalClose");
 var modalTitle = document.getElementById("modalTitle");
 var modalImage = document.getElementById("modalImage");
 var modalText = document.getElementById("modalText");
+var modalTech = document.getElementById("modalTech");
 var modalLink = document.getElementById("modalLink");
 var lastModalButton;
 
-// Show details in the modal for certificates and social links.
+// Show details in the modal for projects, certificates, and social links.
 var modalButtons = document.querySelectorAll(".view-btn[data-title]");
 for (var modalButtonIndex = 0; modalButtonIndex < modalButtons.length; modalButtonIndex++) {
   modalButtons[modalButtonIndex].addEventListener("click", function (event) {
@@ -23,7 +24,7 @@ for (var modalButtonIndex = 0; modalButtonIndex < modalButtons.length; modalButt
     var image = this.getAttribute("data-image");
     if (image) {
       modalImage.src = image;
-      modalImage.alt = this.getAttribute("data-title") + " certificate";
+      modalImage.alt = this.getAttribute("data-title") + " image";
       modalImage.hidden = false;
     } else {
       modalImage.removeAttribute("src");
@@ -31,6 +32,20 @@ for (var modalButtonIndex = 0; modalButtonIndex < modalButtons.length; modalButt
       modalImage.hidden = true;
     }
     modalText.textContent = this.getAttribute("data-text");
+    modalTech.textContent = "";
+    var tech = this.getAttribute("data-tech");
+    if (tech) {
+      var techItems = tech.split(",");
+      for (var techIndex = 0; techIndex < techItems.length; techIndex++) {
+        var tag = document.createElement("span");
+        tag.className = "project-tag";
+        tag.textContent = techItems[techIndex].trim();
+        modalTech.appendChild(tag);
+      }
+      modalTech.hidden = false;
+    } else {
+      modalTech.hidden = true;
+    }
     modalLink.href = this.getAttribute("data-link");
     var linkLabel = this.getAttribute("data-link-label") || "Open link";
     modalLink.textContent = linkLabel;
