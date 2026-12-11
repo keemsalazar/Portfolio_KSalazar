@@ -12,6 +12,7 @@ var modalImage = document.getElementById("modalImage");
 var modalText = document.getElementById("modalText");
 var modalTech = document.getElementById("modalTech");
 var modalLink = document.getElementById("modalLink");
+var backToTop = document.querySelector(".back-to-top");
 var lastModalButton;
 
 // Show details in the modal for projects, certificates, and social links.
@@ -179,7 +180,12 @@ function updateActiveLink() {
   setActiveLink(current);
 }
 
+function updateBackToTop() {
+  backToTop.classList.toggle("is-visible", window.scrollY > 300);
+}
+
 window.addEventListener("scroll", function () {
+  updateBackToTop();
   if (pendingSection) {
     clearTimeout(activeLinkTimer);
     activeLinkTimer = setTimeout(function () {
@@ -194,4 +200,6 @@ window.addEventListener("hashchange", function () {
   setActiveLink(window.location.hash.slice(1));
 });
 window.addEventListener("load", updateActiveLink);
+window.addEventListener("load", updateBackToTop);
 updateActiveLink();
+updateBackToTop();
