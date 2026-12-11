@@ -5,6 +5,67 @@ var themeBtn = document.getElementById("themeBtn");
 var themeIcon = document.getElementById("themeIcon");
 var copyBtn = document.getElementById("copyBtn");
 var email = document.getElementById("email");
+var certificateModal = document.getElementById("certificateModal");
+var modalClose = document.getElementById("modalClose");
+var modalTitle = document.getElementById("modalTitle");
+var modalImage = document.getElementById("modalImage");
+var modalText = document.getElementById("modalText");
+var modalLink = document.getElementById("modalLink");
+var lastModalButton;
+
+// Show details in the modal for certificates and social links.
+var modalButtons = document.querySelectorAll(".view-btn[data-title]");
+for (var modalButtonIndex = 0; modalButtonIndex < modalButtons.length; modalButtonIndex++) {
+  modalButtons[modalButtonIndex].addEventListener("click", function (event) {
+    event.preventDefault();
+    lastModalButton = this;
+    modalTitle.textContent = this.getAttribute("data-title");
+    var image = this.getAttribute("data-image");
+    if (image) {
+      modalImage.src = image;
+      modalImage.alt = this.getAttribute("data-title") + " certificate";
+      modalImage.hidden = false;
+    } else {
+      modalImage.removeAttribute("src");
+      modalImage.alt = "";
+      modalImage.hidden = true;
+    }
+    modalText.textContent = this.getAttribute("data-text");
+    modalLink.href = this.getAttribute("data-link");
+    var linkLabel = this.getAttribute("data-link-label") || "Open link";
+    modalLink.textContent = linkLabel;
+    if (linkLabel === "Verify on Sololearn") {
+      modalLink.target = "_blank";
+      modalLink.rel = "noopener";
+    } else {
+      modalLink.removeAttribute("target");
+      modalLink.removeAttribute("rel");
+    }
+    certificateModal.hidden = false;
+    certificateModal.setAttribute("aria-hidden", "false");
+    modalClose.focus();
+  });
+}
+
+function closeCertificateModal() {
+  certificateModal.hidden = true;
+  certificateModal.setAttribute("aria-hidden", "true");
+  if (lastModalButton) {
+    lastModalButton.focus();
+  }
+}
+
+modalClose.addEventListener("click", closeCertificateModal);
+certificateModal.addEventListener("click", function (event) {
+  if (event.target === certificateModal) {
+    closeCertificateModal();
+  }
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !certificateModal.hidden) {
+    closeCertificateModal();
+  }
+});
 
 //1. Hamburger menu (phones)
 menuBtn.addEventListener("click", function () {
